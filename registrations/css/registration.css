@@ -1,0 +1,614 @@
+/* Club Renacer - Interfaz de inscripciones */
+
+#registration-app {
+    --reg-red: #b4232c;
+    --reg-gold: #e6b84b;
+    --reg-dark: #171717;
+    --reg-text: #1f2937;
+    --reg-muted: #64748b;
+    --reg-border: #dce1e7;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: var(--reg-text);
+    max-width: 960px;
+    margin: 30px auto;
+    padding: 0 20px;
+    line-height: 1.5;
+}
+
+#registration-app[hidden],
+#registration-app [hidden] {
+    display: none !important;
+}
+
+.reg-header {
+    background: var(--reg-dark);
+    color: white;
+    padding: 30px;
+    border-radius: 18px 18px 0 0;
+    border-bottom: 4px solid var(--reg-gold);
+}
+
+.reg-brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.reg-brand img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.reg-brand h1 {
+    color: var(--reg-gold);
+    font-size: 25px;
+    letter-spacing: 1.5px;
+    margin: 0;
+}
+
+.reg-header h2 {
+    text-align: left;
+    font-size: 27px;
+    margin: 0 0 8px;
+}
+
+.reg-header p {
+    color: #d1d5db;
+    margin: 4px 0;
+}
+
+.reg-container {
+    background: white;
+    padding: 30px;
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 8px 30px #00000012;
+}
+
+.reg-progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+#reg-percent {
+    color: var(--reg-muted);
+}
+
+.reg-progress {
+    height: 8px;
+    border-radius: 20px;
+    background: #e5e7eb;
+    overflow: hidden;
+}
+
+#reg-progress-fill {
+    width: 20%;
+    height: 100%;
+    background: var(--reg-red);
+    border-radius: 20px;
+    transition: width .25s ease;
+}
+
+.reg-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 24px 0;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--reg-border);
+}
+
+.reg-steps span {
+    text-align: center;
+    font-size: 12px;
+    padding: 10px 4px;
+    border-radius: 8px;
+    color: var(--reg-muted);
+    background: #f3f4f6;
+}
+
+.reg-steps .active {
+    background: var(--reg-red);
+    color: white;
+    font-weight: bold;
+}
+
+.reg-steps .completed {
+    background: #f5ead0;
+    color: #76591c;
+}
+
+.reg-panel h2 {
+    text-align: left;
+    font-size: 23px;
+    margin: 0 0 8px;
+}
+
+.reg-panel > p {
+    color: var(--reg-muted);
+    margin: 0 0 24px;
+}
+
+.reg-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.reg-field label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.reg-field input:not([type="checkbox"]):not([type="radio"]),
+.reg-field select,
+.reg-field textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid var(--reg-border);
+    border-radius: 9px;
+    background: white;
+    color: var(--reg-text);
+    font: inherit;
+    outline: none;
+}
+
+.reg-field input:focus,
+.reg-field select:focus,
+.reg-field textarea:focus {
+    border-color: var(--reg-red);
+    box-shadow: 0 0 0 3px #b4232c18;
+}
+
+.reg-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 18px;
+}
+
+.reg-navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--reg-border);
+}
+
+.reg-navigation button {
+    min-height: 46px;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#reg-next {
+    margin-left: auto;
+    background: var(--reg-red);
+    color: white;
+}
+
+#reg-next:hover {
+    background: #921c24;
+}
+
+#reg-prev {
+    background: #f3f4f6;
+    color: var(--reg-text);
+}
+
+#registration-app button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#reg-feedback:not(:empty) {
+    padding: 12px;
+    margin-top: 16px;
+    border-radius: 8px;
+    background: #fff1f2;
+    color: #9f1239;
+}
+
+.reg-footer {
+    text-align: center;
+    padding: 24px 12px;
+    font-size: 13px;
+    color: var(--reg-muted);
+}
+
+.reg-footer p {
+    margin: 4px 0;
+}
+
+@media screen and (max-width: 600px) {
+    #registration-app {
+        margin: 12px auto;
+        padding: 0 10px;
+    }
+
+    .reg-header {
+        padding: 22px 18px;
+    }
+
+    .reg-brand img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .reg-brand h1 {
+        font-size: 20px;
+    }
+
+    .reg-header h2 {
+        font-size: 23px;
+    }
+
+    .reg-container {
+        padding: 20px 16px;
+    }
+
+    .reg-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .reg-steps {
+        gap: 4px;
+    }
+
+    .reg-steps span {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .reg-field input,
+    .reg-field select,
+    .reg-field textarea {
+        font-size: 16px;
+    }
+
+    .reg-navigation button {
+        flex: 1;
+    }
+}
+
+@media print {
+    #registration-app {
+        display: none !important;
+    }
+}
+
+/* Estilos complementarios del formulario */
+
+#registration-app .reg-family-group,
+#registration-app .reg-health-group,
+#registration-app .reg-authorization-group,
+#registration-app .reg-review-group,
+#registration-app .reg-security-group {
+    border: 1px solid var(--reg-border);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+    background: #fff;
+}
+
+#registration-app h3 {
+    font-size: 17px;
+    margin: 0 0 18px;
+    padding-left: 12px;
+    border-left: 4px solid var(--reg-red);
+    color: var(--reg-text);
+}
+
+#registration-app .reg-health-group > p,
+#registration-app .reg-security-group > p,
+#registration-app .reg-review-intro {
+    color: var(--reg-muted);
+    font-size: 14px;
+}
+
+#registration-app .reg-disease-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 18px 0;
+}
+
+#registration-app .reg-check-option,
+#registration-app .reg-radio-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--reg-border);
+    border-radius: 8px;
+    cursor: pointer;
+    background: #fff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#registration-app .reg-check-option:hover,
+#registration-app .reg-radio-option:hover {
+    background: #f8fafc;
+    border-color: #b4232c80;
+}
+
+#registration-app input[type="checkbox"],
+#registration-app input[type="radio"] {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    accent-color: var(--reg-red);
+    cursor: pointer;
+    margin: 0;
+}
+
+#registration-app .reg-check-option:has(input:checked),
+#registration-app .reg-radio-option:has(input:checked) {
+    border-color: var(--reg-red);
+    background: #fff5f5;
+}
+
+#registration-app .reg-check-option:has(input:disabled) {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#registration-app .reg-medical-question {
+    min-width: 0;
+    margin: 18px 0;
+    padding: 16px;
+    border: 1px solid var(--reg-border);
+    border-radius: 10px;
+}
+
+#registration-app .reg-medical-question legend {
+    max-width: 100%;
+    padding: 0 8px;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: normal;
+}
+
+#registration-app .reg-answer-options {
+    display: flex;
+    gap: 12px;
+}
+
+#registration-app .reg-answer-options label {
+    flex: 1;
+    justify-content: center;
+}
+
+#registration-app .reg-medical-question .reg-field {
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+
+#registration-app #reg-q9-followup {
+    border: 1px solid var(--reg-border);
+    border-radius: 8px;
+    margin-top: 16px;
+    padding: 12px;
+}
+
+#registration-app #reg-q9-followup label {
+    margin: 6px 0;
+}
+
+#registration-app .reg-authorization-group p {
+    line-height: 1.7;
+    color: #475569;
+}
+
+#registration-app .consentimiento {
+    background: #f8fafc;
+    border: 1px solid var(--reg-border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+#registration-app .consentimiento label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+#registration-app .consentimiento input {
+    margin-top: 3px;
+}
+
+#registration-app .reg-review-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+#registration-app .reg-review-heading h3 {
+    margin: 0;
+}
+
+#registration-app .reg-edit {
+    background: #f3f4f6;
+    border: 1px solid var(--reg-border);
+    border-radius: 7px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    color: var(--reg-text);
+}
+
+#registration-app .reg-edit:hover {
+    background: #f5ead0;
+}
+
+#registration-app .reg-summary-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eef0f3;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#registration-app .reg-summary-row:last-child {
+    border-bottom: 0;
+}
+
+#registration-app .reg-summary-label {
+    color: var(--reg-muted);
+}
+
+#registration-app .reg-summary-value {
+    font-weight: 600;
+}
+
+#registration-app #reg-turnstile-slot {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+    min-width: 0;
+}
+
+#registration-app #btnEnviar {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: var(--reg-red);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+#registration-app #btnEnviar:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
+#registration-app #msg {
+    display: block;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#registration-app #msg:empty {
+    display: none;
+}
+
+#registration-app :focus-visible {
+    outline: 2px solid var(--reg-red);
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 600px) {
+    #registration-app .reg-family-group,
+    #registration-app .reg-health-group,
+    #registration-app .reg-authorization-group,
+    #registration-app .reg-review-group,
+    #registration-app .reg-security-group {
+        padding: 14px;
+    }
+
+    #registration-app .reg-disease-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    #registration-app .reg-check-option {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+
+    #registration-app .reg-summary-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+    #registration-app .reg-disease-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ACTIVACION FORMULARIO MODERNO */
+
+@media screen {
+    #doc {
+        position: absolute;
+        left: -12000px;
+        top: 0;
+        width: 210mm;
+        pointer-events: none;
+    }
+}
+
+#reg-turnstile-slot {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+#btnEnviar {
+    width: 100%;
+    padding: 16px 24px;
+    background: #b4232c;
+    color: #ffffff;
+    border: 0;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#btnEnviar:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#reg-status-slot {
+    margin-top: 16px;
+    text-align: center;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+#reg-consent-slot label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+#reg-consent-slot input[type="checkbox"] {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    accent-color: #b4232c;
+}

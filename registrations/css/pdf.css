@@ -1,0 +1,59 @@
+*{box-sizing:border-box}
+body{margin:0;background:#e5e7eb;font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#000}
+.bar{position:sticky;top:0;z-index:10;background:#1f2937;color:#fff;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.bar button{padding:8px 12px;border:0;border-radius:6px;cursor:pointer;font-size:14px;background:#f59e0b;color:#111;font-weight:bold}
+.bar button.sec{background:#4b5563;color:#fff}
+.bar span{font-size:12px;opacity:.9;width:100%;text-align:center}
+.bar span:empty{display:none}
+#doc{padding:10px 0}
+.page{width:210mm;height:297mm;background:#fff;padding:9mm 14mm 7mm;margin:0 auto 10px;display:flex;flex-direction:column;overflow:hidden}
+.body{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:4mm;padding:3mm 0}
+.hd{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #000;padding-bottom:5px}
+.hd img{width:20mm;height:20mm;object-fit:contain;flex:none}
+.ht{text-align:center;line-height:1.25}.ht h1{margin:0 0 2px;font-size:16pt}.ht div{font-size:10pt}
+.ft{font-size:6.5pt;line-height:1.2;border-top:1px solid #999;padding-top:3px}
+h2{text-align:center;font-size:12pt;margin:0}
+.r{display:flex;gap:8px;align-items:flex-end;margin:0 0 9px;white-space:nowrap}
+.g .r:last-child{margin-bottom:0}
+@media screen and (max-width:700px){.gf{display:block}.qg,.gf>.r{margin-bottom:14px}}
+.r label{flex:none}
+.r input[type=text]{flex:1;min-width:0;border:0;border-bottom:1px solid #000;font:inherit;padding:1px 3px;background:transparent;outline:none;border-radius:0}
+.r input.s{flex:none;width:36px;text-align:center}.r input.m{flex:none;width:54px;text-align:center}
+.tv{flex:1;min-width:0;border-bottom:1px solid #000;padding:1px 3px;min-height:14px;line-height:1.2;overflow:hidden;white-space:nowrap}
+.tv.s{flex:none;width:36px;text-align:center}.tv.m{flex:none;width:54px;text-align:center}
+.sp{flex:1}
+.opt{display:inline-flex;align-items:center;gap:4px;margin-right:10px;cursor:pointer}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.b{display:inline-block;width:13px;height:13px;border:1px solid #000;border-radius:50%;position:relative;flex:none}
+.chk .b{border-radius:2px}
+.b u{display:none;position:absolute;left:0;right:0;top:0;text-align:center;font-size:10px;font-weight:bold;line-height:11px;text-decoration:none}
+.opt input:checked+.b u,.b.on u{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 4px;margin-top:6px;font-size:10.5pt}
+.gf{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:1mm 0}
+.yn2{display:inline-flex;flex:none}.yn2 .opt:last-child{margin-right:0}
+.yn2{width:26mm;justify-content:space-between}
+.qg,.gf>.r{flex:none}.p2{font-size:10pt}.p2 .grid{font-size:10pt;gap:4px 4px}.p2 .r{margin-bottom:6px}.p2 .qg .r{margin:0 0 2px}.p2 .body{gap:2mm}.qg .r{margin:0 0 2px}.qg .r:last-child{margin:0}.qg+.r{margin:0}
+.tools{width:210mm;max-width:100%;margin:0 auto 8px;background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;padding:8px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tools button{padding:6px 10px;border:1px solid #92400e;background:#fff;border-radius:4px;cursor:pointer;font-size:13px}
+@media screen and (max-width:700px){
+ body{font-size:11pt}
+ #doc{padding:6px}
+ .page{width:100%;height:auto;padding:12px;margin-bottom:12px;overflow:visible;border-radius:4px}
+ .body{display:block;padding:10px 0}
+ .g{margin-bottom:14px}
+ .hd img{width:13mm;height:13mm}.ht h1{font-size:11pt}.ht div{font-size:8pt}
+ .r{flex-wrap:wrap;white-space:normal;gap:5px 8px;margin-bottom:12px}
+ .r>label:not(.opt){flex:1 1 100%}
+ .r input[type=text]{flex:1 1 100%;font-size:16px;padding:6px 4px}
+ .r input.s{flex:none;width:44px}.r input.m{flex:none;width:64px}
+ .sp{display:none}
+ .opt{padding:4px 0;margin-right:14px}
+ .b{width:18px;height:18px}.b u{font-size:13px;line-height:16px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .yn2{width:auto}
+}
+@media print{
+ body{background:#fff}.bar,.tools{display:none}
+ #doc{padding:0}.page{margin:0;height:296mm;page-break-after:always}.page:last-of-type{page-break-after:auto}
+ @page{size:A4;margin:0}
+}
