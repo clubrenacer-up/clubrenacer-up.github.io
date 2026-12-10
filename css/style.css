@@ -1215,3 +1215,230 @@ h3 {
         gap: 32px;
     }
 }
+
+/* CLASES PROGRESIVAS */
+
+.classes {
+    background: #f0eee7;
+}
+
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.class-card {
+    position: relative;
+    min-width: 0;
+    background: #ffffff;
+    border-radius: 20px;
+    border-top: 6px solid var(--class-color);
+    padding: 20px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .05);
+}
+
+.class-age {
+    font-size: 12px;
+    font-weight: 700;
+    color: #4b514b;
+    background: #f1f1ed;
+    padding: 6px 12px;
+    border-radius: 30px;
+}
+
+.class-card img {
+    display: block;
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.class-card h3 {
+    color: #202820;
+    font-size: clamp(16px, 1.6vw, 22px);
+    line-height: 1.2;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 1100px) {
+    .classes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .classes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .class-card {
+        padding: 16px 10px;
+        border-radius: 16px;
+        gap: 10px;
+    }
+
+    .class-card img {
+        max-width: 120px;
+    }
+
+    .class-card h3 {
+        font-size: 17px;
+    }
+}
+
+/* GUIA MAYOR */
+
+.master-guide {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+    margin-top: 24px;
+    padding: 36px;
+    background: #203b2b;
+    color: #ffffff;
+    border-radius: 24px;
+    border-top: 5px solid #e9bc28;
+}
+
+.master-guide-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 20px;
+}
+
+.master-guide-image img {
+    display: block;
+    width: 100%;
+    max-width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+.master-guide-label {
+    color: #e9bc28;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin: 0 0 10px;
+}
+
+.master-guide-copy h3 {
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 46px);
+    line-height: 1.1;
+    margin: 0 0 14px;
+}
+
+.master-guide-age {
+    display: inline-block;
+    color: #f0cc59;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.master-guide-copy > p:not(.master-guide-label) {
+    line-height: 1.7;
+    margin: 14px 0 0;
+    max-width: 680px;
+}
+
+.master-guide-note {
+    font-size: 13px;
+    color: #c5d3c8;
+}
+
+@media (max-width: 600px) {
+    .master-guide {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 24px;
+        gap: 24px;
+        text-align: center;
+    }
+
+    .master-guide-image {
+        width: 160px;
+        max-width: 100%;
+        margin: 0 auto;
+    }
+}
+
+/* ARMONIZACION VISUAL DE GUIA MAYOR */
+
+.master-guide {
+    background: #ffffff;
+    color: #343b40;
+    border-top: 6px solid #c9a12c;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .05);
+}
+
+.master-guide-image {
+    background: transparent;
+}
+
+.master-guide-label {
+    color: #96721c;
+}
+
+.master-guide-copy h3 {
+    color: #16345d;
+}
+
+.master-guide-age {
+    color: #16345d;
+}
+
+.master-guide-note {
+    color: #62686d;
+}
+
+/* PIE DE PAGINA CENTRADO EN MOVILES */
+
+@media (max-width: 600px) {
+    .footer-grid {
+        text-align: center;
+        justify-items: center;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 16px;
+    }
+
+    .footer-grid > div:first-child {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+
+    .footer-grid .marks {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .footer-grid p {
+        text-align: center;
+    }
+
+    .footer-links {
+        align-items: center;
+        text-align: center;
+    }
+
+    .footer-bottom {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 8px;
+    }
+}
