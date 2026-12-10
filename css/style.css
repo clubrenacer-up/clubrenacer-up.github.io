@@ -1442,3 +1442,71 @@ h3 {
         gap: 8px;
     }
 }
+
+/* REDES SOCIALES */
+
+.social-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block: 8px;
+}
+
+.footer-links .social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    color: #ffffff;
+    transition: transform .2s ease, opacity .2s ease;
+}
+
+.social-link svg {
+    width: 23px;
+    height: 23px;
+}
+
+.social-link.instagram {
+    background: linear-gradient(135deg,
+        #833ab4, #c13584, #e1306c, #f77737);
+}
+
+.social-link.facebook {
+    background: #1877f2;
+}
+
+.social-link.tiktok {
+    background: #101010;
+    border: 1px solid #626262;
+}
+
+.footer-links .social-link:hover {
+    color: #ffffff;
+    transform: translateY(-3px);
+    opacity: .9;
+}
+
+.social-link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
+
+@media (max-width: 600px) {
+    .social-links {
+        justify-content: center;
+        gap: 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-links .social-link {
+        transition: none;
+    }
+
+    .footer-links .social-link:hover {
+        transform: none;
+    }
+}
