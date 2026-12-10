@@ -193,6 +193,8 @@ function verificarAlturaPDF(documento) {
 }
 
 async function crearPDF(constancia = null){
+ let complementarios = [];
+
  const clean=()=>document.querySelectorAll('.b.on').forEach(x=>x.classList.remove('on'));
  const pdf=new window.jspdf.jsPDF('p','mm','a4');
  const pages=[...document.querySelectorAll('.page')],vals=T().map(x=>x.value);
@@ -237,11 +239,33 @@ async function crearPDF(constancia = null){
       grupo.appendChild(bloque);
      }
 
-     ajustarTextosPDF(d);
-     verificarAlturaPDF(d);
+      const campos = RenacerOverflow.ajustar(d);
+
+      if (k === 0) {
+       complementarios = campos;
+      } else if (
+       JSON.stringify(campos) !== JSON.stringify(complementarios)
+      ) {
+       throw new Error('Anexos inconsistentes entre fichas.');
+      }
+
+      verificarAlturaPDF(d);
     }});
    if(k>0)pdf.addPage();
    pdf.addImage(c.toDataURL('image/jpeg',0.92),'JPEG',0,0,210,297);
+  }
+  if (complementarios.length) {
+   const logos = await RenacerAnnex.cargarLogos();
+
+   RenacerAnnex.agregar(
+    pdf,
+    {
+     nombre: vals[0] || '',
+     documento: vals[12] || ''
+    },
+    complementarios,
+    logos
+   );
   }
  }finally{clean()}
  return pdf;
@@ -259,16 +283,87 @@ async function descargar(){
 let envioEnCurso = false;
 let idInscripcion = null;
 let inscripcionEnviada = false;
+let solicitudIniciada = false;
+let solicitudPendiente = null;
+
+// Advertir sobre inscripciones pendientes de confirmacion.
+window.addEventListener('beforeunload', event => {
+  if (envioEnCurso || (solicitudPendiente && !inscripcionEnviada)) {
+    event.preventDefault();
+    event.returnValue = '';
+  }
+});
+
+// Control del bloqueo de los datos del formulario
+let formularioBloqueado = false;
+const estadosControlesFormulario = new Map();
+
+function bloquearFormulario() {
+  if (formularioBloqueado) return;
+
+  const app = document.getElementById('registration-app');
+
+  if (!app) {
+    throw new Error('Formulario no disponible.');
+  }
+
+  const controles = app.querySelectorAll(
+    'input, select, textarea, button'
+  );
+
+  estadosControlesFormulario.clear();
+
+  controles.forEach(control => {
+    // Turnstile y el botón de envío tienen su propio control.
+    if (
+      control.id === 'btnEnviar' ||
+      control.closest('#reg-turnstile-slot')
+    ) return;
+
+    estadosControlesFormulario.set(
+      control,
+      control.disabled
+    );
+
+    control.disabled = true;
+  });
+
+  formularioBloqueado = true;
+  app.dataset.bloqueado = 'true';
+}
+
+function desbloquearFormulario() {
+  if (!formularioBloqueado || inscripcionEnviada) return;
+
+  estadosControlesFormulario.forEach((estado, control) => {
+    control.disabled = estado;
+  });
+
+  estadosControlesFormulario.clear();
+  formularioBloqueado = false;
+
+  const app = document.getElementById('registration-app');
+
+  if (app) {
+    delete app.dataset.bloqueado;
+  }
+
+  actualizarBotonEnvio();
+}
+
 
 async function enviar() {
   const msg = document.getElementById('msg');
   const btn = document.getElementById('btnEnviar');
   const consentimiento = document.getElementById('consentimiento');
-  if (envioEnCurso || inscripcionEnviada) return;
+  if (
+    envioEnCurso ||
+    inscripcionEnviada
+  ) return;
 
   const app = document.getElementById('registration-app');
 
-  if (app && !app.hidden) {
+  if (app && !app.hidden && !solicitudPendiente) {
     try {
       if (!RenacerWizard.validarTodo()) return;
 
@@ -299,9 +394,7 @@ async function enviar() {
     return;
   }
 
-  const token = window.turnstile
-    ? turnstile.getResponse()
-    : '';
+  const token = obtenerTokenTurnstile();
 
   if (!token) {
     msg.textContent = 'Completá la verificación de seguridad.';
@@ -313,10 +406,13 @@ async function enviar() {
   btn.textContent = 'Procesando inscripción...';
 
   try {
+    bloquearFormulario();
+
     if (!idInscripcion) {
       idInscripcion = crypto.randomUUID();
     }
 
+    if (!solicitudPendiente) {
     msg.textContent = 'Generando documento PDF...';
 
     const constancia = {
@@ -341,9 +437,37 @@ async function enviar() {
 
     const base64 = pdf.output('datauristring').split(',')[1];
 
+    solicitudPendiente = Object.freeze({
+      id: idInscripcion,
+      nombre: nombre,
+      consentimiento: consentimiento.checked,
+      pdf: base64
+    });
+    }
+
+    const tokenActual = obtenerTokenTurnstile();
+
+    if (!tokenActual) {
+      msg.textContent =
+        'La verificación de seguridad venció. Completala nuevamente.';
+      return;
+    }
+
     msg.textContent = 'Enviando inscripción al servidor...';
 
+    solicitudIniciada = true;
+
+    const controlador = new AbortController();
+    const temporizador = setTimeout(
+      () => controlador.abort(),
+      90000
+    );
+
+    let resultado;
+
+    try {
     const respuesta = await fetch(ENDPOINT, {
+      signal: controlador.signal,
       method: 'POST',
       headers: {
         'Content-Type': 'text/plain;charset=UTF-8'
@@ -351,11 +475,8 @@ async function enviar() {
       credentials: 'omit',
       redirect: 'follow',
       body: JSON.stringify({
-        id: idInscripcion,
-        nombre: nombre,
-        consentimiento: consentimiento.checked,
-        token: token,
-        pdf: base64
+        ...solicitudPendiente,
+        token: tokenActual
       })
     });
 
@@ -363,43 +484,117 @@ async function enviar() {
       throw new Error('No se pudo confirmar la respuesta del servidor.');
     }
 
-    const resultado = await respuesta.json();
+    resultado = await respuesta.json();
+    } finally {
+      clearTimeout(temporizador);
+    }
 
     if (resultado.ok === true && resultado.id === idInscripcion) {
       inscripcionEnviada = true;
+      solicitudPendiente = null;
+      estadosControlesFormulario.clear();
       msg.textContent = '✔ Inscripción enviada correctamente. ¡Gracias!';
       btn.textContent = 'Inscripción enviada';
+      btn.disabled = true;
+
+      const confirmacion =
+        document.getElementById('reg-success');
+
+      const identificador =
+        document.getElementById('reg-success-id');
+
+      if (confirmacion && identificador) {
+        identificador.textContent = idInscripcion;
+        confirmacion.hidden = false;
+
+        const seguridad =
+          document.getElementById('reg-turnstile-slot');
+
+        const envio =
+          document.getElementById('reg-submit-slot');
+
+        if (seguridad) seguridad.hidden = true;
+        if (envio) envio.hidden = true;
+
+        confirmacion.focus({ preventScroll: true });
+        confirmacion.scrollIntoView({ block: 'center' });
+      }
     } else {
-      msg.textContent = resultado.mensaje ||
-        'No se pudo confirmar la inscripción.';
+      const codigo = resultado.codigo || '';
+
+      if (
+        codigo === 'REVISION_ADMINISTRATIVA' ||
+        codigo === 'CONFLICTO_DOCUMENTO'
+      ) {
+        msg.textContent =
+          (resultado.mensaje || 'Se requiere revisión administrativa.') +
+          ' Identificador: ' + idInscripcion +
+          '. Contactá con la secretaría del club.';
+      } else {
+        msg.textContent =
+          resultado.mensaje ||
+          'No se pudo confirmar la inscripción.';
+      }
     }
 
   } catch (error) {
     msg.textContent =
-      'No se pudo confirmar el envío. Verificá la conexión e intentá nuevamente.';
+      solicitudIniciada
+        ? 'No se pudo confirmar el envío. No recargues la página. ' +
+          'Reintentá el envío del mismo documento. ' +
+          'Identificador: ' + idInscripcion
+        : 'No se pudo preparar el PDF. Revisá los datos ingresados e intentá nuevamente.';
   } finally {
     envioEnCurso = false;
 
     if (!inscripcionEnviada) {
-      btn.textContent = 'Enviar inscripción';
-
-      if (window.turnstile) {
-        turnstile.reset();
+      if (!solicitudIniciada) {
+        desbloquearFormulario();
+        idInscripcion = null;
+        solicitudPendiente = null;
       }
 
-      btn.disabled = true;
+      btn.textContent = solicitudPendiente
+        ? 'Reintentar envío'
+        : 'Enviar inscripción';
+
+      reiniciarTurnstile();
+      actualizarBotonEnvio();
     }
   }
 }
 
 // Control de habilitación del botón de envío
+
+// Acceso seguro al widget de Cloudflare Turnstile
+function obtenerTokenTurnstile() {
+  try {
+    if (!window.turnstile) return '';
+    return window.turnstile.getResponse() || '';
+  } catch (error) {
+    return '';
+  }
+}
+
+// Reinicio seguro del widget
+function reiniciarTurnstile() {
+  bloquearBotonEnvio();
+
+  try {
+    if (!window.turnstile) return false;
+    window.turnstile.reset();
+    return true;
+  } catch (error) {
+    console.warn('[Renacer] Turnstile no disponible para reinicio.');
+    return false;
+  }
+}
+
 function actualizarBotonEnvio() {
   const btn = document.getElementById('btnEnviar');
   const consentimiento = document.getElementById('consentimiento');
 
-  const token = window.turnstile
-    ? turnstile.getResponse()
-    : '';
+  const token = obtenerTokenTurnstile();
 
   btn.disabled = (
     envioEnCurso ||

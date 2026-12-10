@@ -14,6 +14,9 @@
 <main id="registration-app" hidden>
 
   <header class="reg-header">
+    <a class="reg-home-link" href="../">
+      ← Volver al inicio
+    </a>
     <div class="reg-brand">
       <img id="reg-logo" src="../images/logos/logoCCRENACER.png" alt="Club Renacer">
       <div>
@@ -976,6 +979,19 @@
     </p>
 
     <div id="reg-consent-slot">
+<div style="padding:14px;margin-bottom:16px;background:#f5f6f8;border-radius:8px;font-size:13px;line-height:1.6;color:#374151;">
+  <strong>Privacidad y protección de datos</strong>
+  <p style="margin:6px 0 0;">
+    Los datos personales y médicos proporcionados serán utilizados
+    exclusivamente para la gestión de inscripciones, el cuidado de los
+    participantes y las actividades del Club de Conquistadores Renacer.
+    Su acceso estará limitado a responsables autorizados y se conservarán
+    únicamente durante el tiempo necesario para dichos fines.
+    Para consultas sobre el tratamiento de los datos, contactá con
+    clubrenacer.up@gmail.com.
+  </p>
+</div>
+
 <div class="consentimiento">
   <label>
     <input type="checkbox" id="consentimiento" required>
@@ -1081,6 +1097,31 @@
 </div>
     <div id="reg-status-slot">
 <span id="msg" role="status" aria-live="polite"></span>
+
+    <section id="reg-success" hidden
+             tabindex="-1"
+             aria-labelledby="reg-success-title">
+
+      <div class="reg-success-icon" aria-hidden="true">✓</div>
+
+      <h2 id="reg-success-title">¡Inscripción recibida!</h2>
+
+      <p>La inscripción fue enviada correctamente
+         al Club de Conquistadores Renacer.</p>
+
+      <p>Conservá este identificador para futuras consultas:</p>
+
+      <strong id="reg-success-id"></strong>
+
+      <p class="reg-success-note">
+        No es necesario volver a enviar el formulario.
+        La secretaría del club verificará la documentación.
+      </p>
+
+      <a class="reg-success-home" href="../">
+        Volver a la página principal
+      </a>
+    </section>
 </div>
   </section>
 

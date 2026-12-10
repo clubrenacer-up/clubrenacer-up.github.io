@@ -612,3 +612,155 @@
     height: 20px;
     accent-color: #b4232c;
 }
+
+
+/* AJUSTES FINALES RESPONSIVE */
+
+#registration-app,
+#registration-app *,
+#registration-app *::before,
+#registration-app *::after {
+    box-sizing: border-box;
+}
+
+#registration-app .reg-field,
+#registration-app .reg-grid > *,
+#registration-app .reg-brand > * {
+    min-width: 0;
+}
+
+#registration-app .reg-field input,
+#registration-app .reg-field select,
+#registration-app .reg-field textarea {
+    max-width: 100%;
+}
+
+#registration-app .reg-brand img {
+    flex-shrink: 0;
+}
+
+#registration-app .reg-edit {
+    min-height: 44px;
+}
+
+#registration-app .reg-brand h1 {
+    overflow-wrap: anywhere;
+}
+
+@media screen and (max-width: 600px) {
+    #registration-app .reg-security-group {
+        padding: 12px;
+    }
+
+    #registration-app .reg-answer-options {
+        gap: 8px;
+    }
+
+    #registration-app .reg-radio-option {
+        min-height: 44px;
+    }
+
+    #registration-app .reg-review-heading {
+        flex-wrap: wrap;
+    }
+
+    #registration-app .reg-navigation button {
+        padding: 12px;
+    }
+
+    #registration-app #reg-turnstile-slot {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #registration-app * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+
+
+/* NAVEGACION Y CONFIRMACION DE INSCRIPCION */
+
+#registration-app .reg-home-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 14px;
+    color: var(--reg-gold);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#registration-app .reg-home-link:hover {
+    text-decoration: underline;
+}
+
+#registration-app #reg-success {
+    padding: 28px 20px;
+    margin: 20px 0;
+    border: 1px solid #bbdfc7;
+    border-radius: 14px;
+    background: #f0fdf4;
+    color: #166534;
+    text-align: center;
+}
+
+#registration-app .reg-success-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #166534;
+    color: white;
+    font-size: 34px;
+}
+
+#registration-app #reg-success h2 {
+    text-align: center;
+    color: #166534;
+    font-size: 24px;
+}
+
+#registration-app #reg-success-id {
+    display: block;
+    padding: 14px 10px;
+    margin: 16px 0;
+    border: 1px solid #bbdfc7;
+    border-radius: 8px;
+    background: white;
+    font-family: monospace;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    user-select: all;
+}
+
+#registration-app .reg-success-note {
+    font-size: 14px;
+    font-weight: normal;
+}
+
+#registration-app .reg-success-home {
+    display: inline-block;
+    padding: 14px 20px;
+    margin-top: 12px;
+    border-radius: 9px;
+    background: var(--reg-dark);
+    color: white;
+    text-decoration: none;
+}
+
+@media screen and (max-width: 600px) {
+    #registration-app #reg-success {
+        padding: 22px 12px;
+    }
+
+    #registration-app .reg-success-home {
+        display: block;
+    }
+}

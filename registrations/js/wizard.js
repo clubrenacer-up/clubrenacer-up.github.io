@@ -10,6 +10,11 @@ const RenacerWizard = (() => {
     const totalEtapas = 5;
 
     function mostrarEtapa(numero) {
+        // Impedir cambios de etapa durante el procesamiento.
+        if (app.dataset.bloqueado === 'true') {
+            return;
+        }
+
         if (!Number.isInteger(numero)) return;
         if (numero < 1 || numero > totalEtapas) return;
 

@@ -102,6 +102,7 @@ const RenacerAnnex = (() => {
         );
     }
 
+
     function agregar(pdf, identidad, campos, logos) {
         if (!Array.isArray(campos)) {
             throw new Error('Campos complementarios invalidos.');
@@ -109,163 +110,229 @@ const RenacerAnnex = (() => {
 
         if (!campos.length) return 0;
 
-        if (
-            !Array.isArray(logos) ||
-            logos.length !== 2 ||
-            logos.some(img => !img || !img.naturalWidth || !img.naturalHeight)
-        ) {
+        if (!Array.isArray(logos) || logos.length !== 2 ||
+            logos.some(img => !img || !img.naturalWidth)) {
             throw new Error('Logos institucionales no disponibles.');
         }
 
-        const anchoUtil = CONFIG.ancho - CONFIG.margen * 2;
+        const W = 1240;
+        const H = 1754;
+        const M = 90;
+        const ANCHO = W - M * 2;
+        const LIMITE = 1610;
+        const FUENTE = 'Arial, sans-serif';
 
-        let y = CONFIG.inicioContenido;
-        let paginas = 0;
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
 
-        function nuevaPagina() {
-            pdf.addPage('a4', 'portrait');
-            paginas++;
+        const ctx = canvas.getContext('2d');
 
-            pdf.setFillColor(180, 35, 44);
-            pdf.rect(0, 0, 210, 5, 'F');
-
-            pdf.setFont('helvetica', 'bold');
-            pdf.setTextColor(30, 30, 30);
-
-            dibujarLogo(pdf, logos[0], 15, 8, 20, 20);
-            dibujarLogo(pdf, logos[1], 175, 8, 20, 20);
-
-            pdf.setFontSize(11);
-            pdf.text(
-                'CLUB DE CONQUISTADORES',
-                105, 13, { align: 'center' }
-            );
-
-            pdf.setFontSize(15);
-            pdf.text(
-                'RENACER',
-                105, 20, { align: 'center' }
-            );
-
-            pdf.setFontSize(10);
-            pdf.text(
-                'HOJA COMPLEMENTARIA',
-                105, 26, { align: 'center' }
-            );
-
-            pdf.setDrawColor(190, 190, 190);
-            pdf.line(15, 30, 195, 30);
-
-            pdf.setFont('helvetica', 'normal');
-            pdf.setFontSize(10);
-
-            const nombre = pdf.splitTextToSize(
-                'Conquistador: ' + String(identidad.nombre || ''),
-                anchoUtil
-            );
-
-            const documento = pdf.splitTextToSize(
-                'Documento: ' + String(identidad.documento || ''),
-                anchoUtil
-            );
-
-            let cabeceraY = 36;
-
-            [...nombre, ...documento].forEach(linea => {
-                if (cabeceraY > 52) {
-                    throw new Error(
-                        'Identificacion demasiado extensa para el anexo.'
-                    );
-                }
-
-                pdf.text(linea, 15, cabeceraY);
-                cabeceraY += 5;
-            });
-
-            pdf.setDrawColor(190, 190, 190);
-            pdf.line(15, 56, 195, 56);
-
-            pdf.line(15, 278, 195, 278);
-
-            pdf.setFontSize(8);
-            pdf.setTextColor(100, 100, 100);
-
-            pdf.text(
-                'Documento confidencial - Uso institucional',
-                15, 283
-            );
-
-            pdf.text(
-                'Anexo ' + paginas,
-                195, 283, { align: 'right' }
-            );
-
-            pdf.setTextColor(30, 30, 30);
-
-            y = CONFIG.inicioContenido;
+        if (!ctx) {
+            throw new Error('Canvas no disponible.');
         }
 
-        function escribirTitulo(titulo) {
-            pdf.setFont('helvetica', 'bold');
-            pdf.setFontSize(11);
+        let paginas = 0;
+        let y = 0;
 
-            const lineas = pdf.splitTextToSize(
-                titulo, anchoUtil
-            );
+        function fuente(tamano, negrita = false) {
+            ctx.font = (negrita ? 'bold ' : '') +
+                tamano + 'px ' + FUENTE;
+        }
 
-            const altura = lineas.length * 5;
+        function texto(valor, x, posicion) {
+            ctx.fillText(String(valor), x, posicion);
+        }
 
-            if (y + altura + 10 > CONFIG.limiteContenido) {
-                nuevaPagina();
-            }
+        function linea(posicion) {
+            ctx.strokeStyle = '#cccccc';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(M, posicion);
+            ctx.lineTo(W - M, posicion);
+            ctx.stroke();
+        }
 
-            if (y + altura + 10 > CONFIG.limiteContenido) {
-                throw new Error('Titulo complementario demasiado extenso.');
-            }
+        function dividir(valor, ancho) {
+            const resultado = [];
 
-            pdf.setFont('helvetica', 'bold');
-            pdf.setFontSize(11);
+            String(valor).split(/\r?\n/).forEach(parrafo => {
+                let actual = '';
 
-            lineas.forEach(linea => {
-                pdf.text(linea, 15, y);
-                y += 5;
+                const segmentos = typeof Intl.Segmenter === 'function'
+                    ? Array.from(
+                        new Intl.Segmenter('es', {
+                            granularity: 'grapheme'
+                        }).segment(parrafo),
+                        parte => parte.segment
+                    )
+                    : Array.from(parrafo);
+
+                segmentos.forEach(caracter => {
+                    if (actual &&
+                        ctx.measureText(actual + caracter).width > ancho) {
+
+                        const corte = actual.lastIndexOf(' ');
+
+                        if (corte > 0) {
+                            resultado.push(actual.slice(0, corte));
+                            actual = actual.slice(corte + 1);
+                        } else {
+                            resultado.push(actual);
+                            actual = '';
+                        }
+                    }
+
+                    actual += caracter;
+                });
+
+                resultado.push(actual);
             });
 
-            y += 2;
+            return resultado;
+        }
+
+        function logo(imagen, x, posicion) {
+            const escala = Math.min(
+                120 / imagen.naturalWidth,
+                120 / imagen.naturalHeight
+            );
+
+            const w = imagen.naturalWidth * escala;
+            const h = imagen.naturalHeight * escala;
+
+            ctx.drawImage(
+                imagen,
+                x + (120 - w) / 2,
+                posicion + (120 - h) / 2,
+                w, h
+            );
+        }
+
+        function guardarPagina() {
+            pdf.addPage('a4', 'portrait');
+
+            pdf.addImage(
+                canvas.toDataURL('image/jpeg', 0.92),
+                'JPEG', 0, 0, 210, 297
+            );
+        }
+
+        function nuevaPagina() {
+            if (paginas > 0) guardarPagina();
+
+            paginas++;
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = '#b4232c';
+            ctx.fillRect(0, 0, W, 30);
+
+            logo(logos[0], M, 48);
+            logo(logos[1], W - M - 120, 48);
+
+            ctx.fillStyle = '#222222';
+            ctx.textAlign = 'center';
+
+            fuente(25, true);
+            texto('CLUB DE CONQUISTADORES', W / 2, 80);
+
+            fuente(40, true);
+            texto('RENACER', W / 2, 125);
+
+            fuente(25, true);
+            texto('HOJA COMPLEMENTARIA', W / 2, 165);
+
+            ctx.textAlign = 'left';
+            linea(190);
+
+            fuente(25);
+            y = 235;
+
+            [
+                'Conquistador: ' + identidad.nombre,
+                'Documento: ' + identidad.documento
+            ].forEach(valor => {
+                dividir(valor, ANCHO).forEach(parte => {
+                    texto(parte, M, y);
+                    y += 35;
+                });
+            });
+
+            linea(y);
+            y += 50;
+
+            if (y > 550) {
+                throw new Error('Identificacion demasiado extensa.');
+            }
+
+            linea(1650);
+
+            fuente(20);
+            ctx.fillStyle = '#666666';
+
+            texto(
+                'Documento confidencial - Uso institucional',
+                M, 1690
+            );
+
+            ctx.textAlign = 'right';
+            texto('Anexo ' + paginas, W - M, 1690);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#222222';
+        }
+
+        function titulo(valor) {
+            fuente(28, true);
+            let partes = dividir(valor, ANCHO);
+
+            if (y + partes.length * 38 + 50 > LIMITE) {
+                nuevaPagina();
+                fuente(28, true);
+                partes = dividir(valor, ANCHO);
+            }
+
+            if (y + partes.length * 38 + 50 > LIMITE) {
+                throw new Error('Titulo demasiado extenso.');
+            }
+
+            partes.forEach(parte => {
+                texto(parte, M, y);
+                y += 38;
+            });
+
+            y += 10;
         }
 
         nuevaPagina();
 
-        campos.forEach((campo, indice) => {
-            const titulo =
-                (indice + 1) + '. ' + String(campo.etiqueta || 'Campo');
+        campos.forEach(campo => {
+            const encabezado =
+                '[' + campo.numero + '] ' + campo.etiqueta;
 
-            escribirTitulo(titulo);
+            titulo(encabezado);
 
-            pdf.setFont('helvetica', 'normal');
-            pdf.setFontSize(10);
+            fuente(26);
 
-            const lineas = pdf.splitTextToSize(
-                String(campo.texto || ''),
-                anchoUtil
-            );
+            const partes = dividir(campo.texto, ANCHO);
 
-            lineas.forEach(linea => {
-                if (y > CONFIG.limiteContenido) {
+            partes.forEach(parte => {
+                if (y + 36 > LIMITE) {
                     nuevaPagina();
-
-                    escribirTitulo(titulo + ' (continuación)');
-
-                    pdf.setFont('helvetica', 'normal');
-                    pdf.setFontSize(10);
+                    titulo(encabezado + ' (continuación)');
+                    fuente(26);
                 }
 
-                pdf.text(linea, 15, y);
-                y += CONFIG.interlineado;
+                texto(parte, M, y);
+                y += 36;
             });
 
-            y += 7;
+            y += 30;
         });
+
+        guardarPagina();
 
         return paginas;
     }
