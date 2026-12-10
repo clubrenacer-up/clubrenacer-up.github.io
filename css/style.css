@@ -1131,3 +1131,87 @@ h3 {
         font-size: 11px;
     }
 }
+
+/* ACTIVIDADES - SEIS CATEGORIAS */
+
+.activities .activity-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    gap: 16px;
+}
+
+.activities .activity {
+    grid-row: auto;
+    min-height: 270px;
+    padding: 28px;
+    border-radius: 20px;
+    gap: 48px;
+}
+
+.activities .activity h3 {
+    font-size: clamp(23px, 2.3vw, 30px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.activities .activity-copy p {
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.activities .activity-top {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+}
+
+.activities .outdoor {
+    background: #3d5038;
+    color: #ffffff;
+}
+
+.activities .outdoor::after {
+    display: none;
+}
+
+.activities .skills {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.activities .progressive {
+    background: #344b5e;
+    color: #ffffff;
+}
+
+.activities .service {
+    background: var(--red);
+    color: #ffffff;
+}
+
+.activities .spiritual {
+    background: #eee6d5;
+    color: #26352b;
+}
+
+.activities .teamwork {
+    background: #52664b;
+    color: #ffffff;
+}
+
+@media (max-width: 1000px) {
+    .activities .activity-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .activities .activity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .activities .activity {
+        min-height: 220px;
+        padding: 24px;
+        gap: 32px;
+    }
+}
