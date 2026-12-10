@@ -35,6 +35,7 @@
             <a href="#unidades">Unidades</a>
             <a href="#clases">Clases</a>
             <a href="#historia">Historia</a>
+            <a href="#galeria">Galería</a>
             <a class="nav-cta" href="registrations/">Inscripciones ↗</a>
         </div>
     </nav>
@@ -42,7 +43,15 @@
 
 <main id="inicio">
 
-    <section class="hero wrap">
+    <section class="hero hero-immersive wrap">
+
+        <img class="immersive-photo"
+             src="images/portada/grupo-renacer.webp"
+             alt="Integrantes del Club de Conquistadores Renacer"
+             fetchpriority="high">
+
+        <div class="immersive-overlay" aria-hidden="true"></div>
+
         <div class="hero-content">
             <div class="location">
                 <span class="location-dot"></span>
@@ -64,37 +73,12 @@
                     Descubrí Renacer <span>↓</span>
                 </a>
             </div>
+
+            <p class="immersive-motto">
+                FE · AVENTURA · SERVICIO
+            </p>
         </div>
 
-        <div class="hero-art">
-            <svg class="terrain" viewBox="0 0 600 650"
-                 preserveAspectRatio="xMidYMid slice"
-                 aria-hidden="true">
-                <circle cx="465" cy="135" r="82" fill="#e8b940"/>
-                <path d="M0 420L170 170L330 390L445 235L600 440V650H0Z"
-                      fill="#76282b"/>
-                <path d="M0 480L125 330L260 460L420 290L600 500V650H0Z"
-                      fill="#542426"/>
-                <path d="M0 550L170 420L340 535L510 390L600 480V650H0Z"
-                      fill="#302b27"/>
-                <path d="M0 590Q150 470 300 570T600 530V650H0Z"
-                      fill="#20231f"/>
-            </svg>
-
-            <div class="art-top">
-                <span>CLUB DE CONQUISTADORES</span>
-                <span>DESDE 1997</span>
-            </div>
-
-            <img class="hero-crest"
-                 src="images/logos/logoCCRENACER.png"
-                 alt="Escudo oficial del Club Renacer">
-
-            <div class="art-bottom">
-                <span>Fe. Aventura. Servicio.</span>
-                <small>Una identidad que nos une.</small>
-            </div>
-        </div>
     </section>
 
     <section class="wrap stats" aria-label="Renacer en cifras">
@@ -141,7 +125,12 @@
 
             <div class="activity-grid">
 
-                <article class="activity outdoor">
+                <article class="activity outdoor activity-with-photo">
+                    <img class="activity-photo"
+                         src="images/actividades/carpas-en-la-naturaleza.webp"
+                         alt="Carpas en la naturaleza"
+                         loading="lazy"
+                         decoding="async">
                     <div class="activity-top">AVENTURA</div>
                     <div class="activity-copy">
                         <h3>Campamentos y excursiones</h3>
@@ -149,7 +138,12 @@
                     </div>
                 </article>
 
-                <article class="activity skills">
+                <article class="activity skills activity-with-photo">
+                    <img class="activity-photo"
+                         src="images/actividades/cocina-practica.webp"
+                         alt="Cocina practica"
+                         loading="lazy"
+                         decoding="async">
                     <div class="activity-top">APRENDIZAJE</div>
                     <div class="activity-copy">
                         <h3>Especialidades</h3>
@@ -157,7 +151,12 @@
                     </div>
                 </article>
 
-                <article class="activity progressive">
+                <article class="activity progressive activity-with-photo">
+                    <img class="activity-photo"
+                         src="images/actividades/formacion-de-conquistadores.webp"
+                         alt="Formacion de conquistadores"
+                         loading="lazy"
+                         decoding="async">
                     <div class="activity-top">FORMACIÓN</div>
                     <div class="activity-copy">
                         <h3>Clases progresivas</h3>
@@ -165,7 +164,12 @@
                     </div>
                 </article>
 
-                <article class="activity service">
+                <article class="activity service activity-with-photo">
+                    <img class="activity-photo"
+                         src="images/actividades/servicio-comunitario.webp"
+                         alt="Servicio comunitario"
+                         loading="lazy"
+                         decoding="async">
                     <div class="activity-top">SOLIDARIDAD</div>
                     <div class="activity-copy">
                         <h3>Servicio comunitario</h3>
@@ -173,7 +177,12 @@
                     </div>
                 </article>
 
-                <article class="activity spiritual">
+                <article class="activity spiritual activity-with-photo">
+                    <img class="activity-photo"
+                         src="images/galeria/encuentro-en-circulo.webp"
+                         alt="Encuentro en circulo"
+                         loading="lazy"
+                         decoding="async">
                     <div class="activity-top">FE Y VALORES</div>
                     <div class="activity-copy">
                         <h3>Crecimiento espiritual</h3>
@@ -181,7 +190,12 @@
                     </div>
                 </article>
 
-                <article class="activity teamwork">
+                <article class="activity teamwork activity-with-photo">
+                    <img class="activity-photo"
+                         src="images/actividades/circuito-recreativo.webp"
+                         alt="Circuito recreativo"
+                         loading="lazy"
+                         decoding="async">
                     <div class="activity-top">COMPAÑERISMO</div>
                     <div class="activity-copy">
                         <h3>Recreación y amistad</h3>
@@ -368,6 +382,279 @@
         </div>
     </section>
 
+
+    <section class="gallery section" id="galeria">
+        <div class="wrap">
+            <p class="eyebrow"><span></span> Nuestros momentos</p>
+
+            <div class="section-heading">
+                <h2>Vivencias que<br>nos unen</h2>
+                <p>Descubrí algunos de los momentos que compartimos
+                   como Club de Conquistadores Renacer.</p>
+            </div>
+
+            <div class="gallery-grid" id="gallery-grid">
+                <button type="button" class="gallery-item"
+                        data-gallery-index="0"
+                        aria-label="Ampliar: Grupo en la naturaleza">
+                    <img src="images/galeria/grupo-en-la-naturaleza.webp"
+                         alt="Grupo en la naturaleza"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Grupo en la naturaleza</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="1"
+                        aria-label="Ampliar: Jornada de limpieza">
+                    <img src="images/galeria/jornada-de-limpieza.webp"
+                         alt="Jornada de limpieza"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Jornada de limpieza</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="2"
+                        aria-label="Ampliar: Practica de nudos">
+                    <img src="images/galeria/practica-de-nudos.webp"
+                         alt="Practica de nudos"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Practica de nudos</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="3"
+                        aria-label="Ampliar: Companeros en campamento">
+                    <img src="images/galeria/companeros-en-campamento.webp"
+                         alt="Companeros en campamento"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Companeros en campamento</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="4"
+                        aria-label="Ampliar: Banderas del club">
+                    <img src="images/galeria/banderas-del-club.webp"
+                         alt="Banderas del club"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Banderas del club</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="5"
+                        aria-label="Ampliar: Encuentro en circulo">
+                    <img src="images/galeria/encuentro-en-circulo.webp"
+                         alt="Encuentro en circulo"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Encuentro en circulo</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="6"
+                        aria-label="Ampliar: Fogata de campamento">
+                    <img src="images/galeria/fogata-de-campamento.webp"
+                         alt="Fogata de campamento"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Fogata de campamento</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="7"
+                        aria-label="Ampliar: Atardecer junto al rio">
+                    <img src="images/galeria/atardecer-junto-al-rio.webp"
+                         alt="Atardecer junto al rio"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Atardecer junto al rio</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="8"
+                        aria-label="Ampliar: Actividad bajo techo">
+                    <img src="images/galeria/actividad-bajo-techo.webp"
+                         alt="Actividad bajo techo"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Actividad bajo techo</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="9"
+                        aria-label="Ampliar: Actividad nocturna">
+                    <img src="images/galeria/actividad-nocturna.webp"
+                         alt="Actividad nocturna"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Actividad nocturna</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="10"
+                        aria-label="Ampliar: Aprendizaje con cuerdas">
+                    <img src="images/galeria/aprendizaje-con-cuerdas.webp"
+                         alt="Aprendizaje con cuerdas"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Aprendizaje con cuerdas</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="11"
+                        aria-label="Ampliar: Atardecer">
+                    <img src="images/galeria/atardecer.webp"
+                         alt="Atardecer"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Atardecer</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="12"
+                        aria-label="Ampliar: Banderas campamento">
+                    <img src="images/galeria/banderas-campamento.webp"
+                         alt="Banderas campamento"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Banderas campamento</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="13"
+                        aria-label="Ampliar: Caminata en la naturaleza">
+                    <img src="images/galeria/caminata-en-la-naturaleza.webp"
+                         alt="Caminata en la naturaleza"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Caminata en la naturaleza</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="14"
+                        aria-label="Ampliar: Cuidado del entorno">
+                    <img src="images/galeria/cuidado-del-entorno.webp"
+                         alt="Cuidado del entorno"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Cuidado del entorno</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="15"
+                        aria-label="Ampliar: Encuentro al aire libre">
+                    <img src="images/galeria/encuentro-al-aire-libre.webp"
+                         alt="Encuentro al aire libre"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Encuentro al aire libre</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="16"
+                        aria-label="Ampliar: Encuentro de unidad">
+                    <img src="images/galeria/encuentro-de-unidad.webp"
+                         alt="Encuentro de unidad"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Encuentro de unidad</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="17"
+                        aria-label="Ampliar: Encuentro grupal">
+                    <img src="images/galeria/encuentro-grupal.webp"
+                         alt="Encuentro grupal"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Encuentro grupal</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="18"
+                        aria-label="Ampliar: Estandarte renacer">
+                    <img src="images/galeria/estandarte-renacer.webp"
+                         alt="Estandarte renacer"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Estandarte renacer</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="19"
+                        aria-label="Ampliar: Excursion grupal">
+                    <img src="images/galeria/excursion-grupal.webp"
+                         alt="Excursion grupal"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Excursion grupal</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="20"
+                        aria-label="Ampliar: Formacion al aire libre">
+                    <img src="images/galeria/formacion-al-aire-libre.webp"
+                         alt="Formacion al aire libre"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Formacion al aire libre</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="21"
+                        aria-label="Ampliar: Preparacion de alimentos">
+                    <img src="images/galeria/preparacion-de-alimentos.webp"
+                         alt="Preparacion de alimentos"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Preparacion de alimentos</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="22"
+                        aria-label="Ampliar: Reunion al aire libre">
+                    <img src="images/galeria/reunion-al-aire-libre.webp"
+                         alt="Reunion al aire libre"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Reunion al aire libre</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="23"
+                        aria-label="Ampliar: Sendero">
+                    <img src="images/galeria/sendero.webp"
+                         alt="Sendero"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Sendero</span>
+                </button>
+
+                <button type="button" class="gallery-item"
+                        data-gallery-index="24"
+                        aria-label="Ampliar: Servicio en equipo">
+                    <img src="images/galeria/servicio-en-equipo.webp"
+                         alt="Servicio en equipo"
+                         loading="lazy" decoding="async">
+                    <span class="gallery-item-caption">Servicio en equipo</span>
+                </button>
+            </div>
+
+            <div class="gallery-actions" hidden>
+                <p id="gallery-count" aria-live="polite"></p>
+
+                <button type="button"
+                        id="gallery-toggle"
+                        aria-expanded="false"
+                        aria-controls="gallery-grid">
+                    <span id="gallery-toggle-text">
+                        Ver más fotografías
+                    </span>
+                    <span class="gallery-toggle-arrow"
+                          aria-hidden="true">↓</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <dialog id="gallery-viewer" class="gallery-viewer"
+            aria-label="Visor de fotografías">
+        <button type="button" class="gallery-close"
+                aria-label="Cerrar fotografía">×</button>
+
+        <button type="button" class="gallery-prev"
+                aria-label="Fotografía anterior">‹</button>
+
+        <figure>
+            <img id="gallery-full-image" alt="">
+            <figcaption id="gallery-caption"
+                        aria-live="polite"></figcaption>
+        </figure>
+
+        <button type="button" class="gallery-next"
+                aria-label="Fotografía siguiente">›</button>
+    </dialog>
+
     <section class="wrap join-section">
         <div class="join">
             <div>
@@ -401,6 +688,7 @@
             <a href="#unidades">Unidades</a>
             <a href="#clases">Clases</a>
             <a href="#historia">Historia</a>
+            <a href="#galeria">Galería</a>
         </div>
 
         <div class="footer-links">
